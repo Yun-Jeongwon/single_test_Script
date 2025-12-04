@@ -1,0 +1,3 @@
+*.sh
+deployment-info.txt
+bucket-policy.json
