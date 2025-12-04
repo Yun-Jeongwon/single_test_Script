@@ -49,8 +49,22 @@
     </style>
 </head>
 <body>
-    <a href="https://d10agppe52c8te.cloudfront.net" class="button">
+    <button onclick="redirectWithToken()" class="button">
         기업 보도자료 AI 시작하기
-    </a>
+    </button>
+    
+    <script>
+        function redirectWithToken() {
+            // 간단한 토큰 생성 (실제로는 서버에서 JWT 발급)
+            const token = btoa(JSON.stringify({
+                timestamp: Date.now(),
+                source: 'authorized',
+                nonce: Math.random().toString(36)
+            }));
+            
+            // 토큰과 함께 리다이렉트
+            window.location.href = `https://d10agppe52c8te.cloudfront.net?token=${token}`;
+        }
+    </script>
 </body>
 </html>
